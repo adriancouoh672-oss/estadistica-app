@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estadística App | Low Poly Design</title>
+    <!-- Fuentes: Montserrat para un look moderno y limpio -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Iconos FontAwesome para los círculos delgados -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <!-- Navegación -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">ESTADÍSTICA<span>APP</span></div>
+            <ul class="nav-links">
+                <li><a href="#hero">Inicio</a></li>
+                <li><a href="#data">Datos</a></li>
+                <li><a href="#charts">Gráficos</a></li>
+                <li><a href="#math">Probabilidad</a></li>
+            </ul>
+            <div class="burger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="hero" class="section hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>ANÁLISIS DE DATOS <br><span>CON ESTILO GEOMÉTRICO</span></h1>
+                <p>Herramienta educativa avanzada para probabilidad y estadística descriptiva.</p>
+                <a href="#data" class="btn btn-primary">Empezar ahora</a>
+            </div>
+        </div>
+        <div class="hero-shape"></div>
+    </header>
+
+    <!-- Sección 1: Módulo de Datos (Blanco) -->
+    <section id="data" class="section section-1">
+        <div class="container">
+            <div class="section-header">
+                <div class="icon-circle"><i class="fas fa-database"></i></div>
+                <h2>MÓDULO DE DATOS</h2>
+            </div>
+            <div class="data-grid">
+                <div class="input-group">
+                    <label>Ingreso Manual (Separados por coma)</label>
+                    <textarea id="manual-data" placeholder="Ej: 10, 15, 20, 25, 30..."></textarea>
+                    <div class="btn-group">
+                        <button id="btn-process" class="btn btn-dark">Procesar Datos</button>
+                        <button id="btn-random" class="btn btn-outline">Generar 20 Aleatorios</button>
+                    </div>
+                </div>
+                <div id="quick-stats" class="stats-cards">
+                    <!-- Cards generadas por JS -->
+                    <div class="stat-card">
+                        <small>MEDIA</small>
+                        <strong id="stat-mean">-</strong>
+                    </div>
+                    <div class="stat-card">
+                        <small>MEDIANA</small>
+                        <strong id="stat-median">-</strong>
+                    </div>
+                    <div class="stat-card">
+                        <small>MODA</small>
+                        <strong id="stat-mode">-</strong>
+                    </div>
+                    <div class="stat-card">
+                        <small>DESVIACIÓN</small>
+                        <strong id="stat-std">-</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 2: Tabla de Frecuencias (Gris Azulado Claro) -->
+    <section id="table" class="section section-2">
+        <div class="container">
+            <div class="section-header">
+                <div class="icon-circle"><i class="fas fa-table"></i></div>
+                <h2>TABLA DE FRECUENCIAS</h2>
+            </div>
+            <div class="table-responsive">
+                <table id="freq-table">
+                    <thead>
+                        <tr>
+                            <th>Dato (x)</th>
+                            <th>fi</th>
+                            <th>fr (%)</th>
+                            <th>Fi</th>
+                            <th>Fr (%)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Dinámico -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 3: Visualización (Gris Medio/Azulado) -->
+    <section id="charts" class="section section-3">
+        <div class="container">
+            <div class="section-header">
+                <div class="icon-circle"><i class="fas fa-chart-bar"></i></div>
+                <h2>VISUALIZACIÓN DINÁMICA</h2>
+            </div>
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <h3>Histograma</h3>
+                    <canvas id="chart-histogram"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Ojiva</h3>
+                    <canvas id="chart-ogive"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Pareto</h3>
+                    <canvas id="chart-pareto"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3>Polígono</h3>
+                    <canvas id="chart-polygon"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección 4: Matemática Avanzada (Tono Arena) -->
+    <section id="math" class="section section-4">
+        <div class="container">
+            <div class="section-header">
+                <div class="icon-circle"><i class="fas fa-square-root-alt"></i></div>
+                <h2>PROBABILIDAD Y COMBINATORIA</h2>
+            </div>
+            <div class="math-grid">
+                <!-- Combinatoria -->
+                <div class="math-card">
+                    <h3>Combinatoria</h3>
+                    <div class="formula">nCr = n! / (r!(n-r)!)</div>
+                    <div class="math-inputs">
+                        <input type="number" id="comb-n" placeholder="n">
+                        <input type="number" id="comb-r" placeholder="r">
+                    </div>
+                    <p>Resultado: <strong id="comb-res">-</strong></p>
+                </div>
+                <!-- Diagrama de Árbol simple -->
+                <div class="math-card">
+                    <h3>Diagrama de Árbol</h3>
+                    <div id="tree-container" class="tree-visual">
+                        <!-- Renderizado dinámico o estático para demo -->
+                        <div class="tree-node root">Evento A
+                            <div class="branches">
+                                <div class="branch">Éxito (p)</div>
+                                <div class="branch">Fracaso (q)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-logo">ESTADÍSTICA<span>APP</span></div>
+                <p>&copy; 2026 - Herramienta Educativa de Alta Precisión.</p>
+                <div class="social-icons">
+                    <i class="fab fa-github"></i>
+                    <i class="fab fa-linkedin"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/engine.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
